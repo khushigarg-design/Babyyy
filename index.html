@@ -1,0 +1,347 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>I love you zaki 💗</title>
+
+<style>
+body{
+margin:0;
+overflow:hidden;
+background:linear-gradient(135deg,#ffd6ec,#e0f7ff,#fff0d6);
+font-family:"Comic Sans MS",cursive;
+}
+
+/* Rotate message */
+.rotateMsg{
+position:fixed;
+top:0;left:0;
+width:100%;height:100%;
+background:#fff0f6;
+display:flex;
+align-items:center;
+justify-content:center;
+font-size:22px;
+z-index:1000;
+text-align:center;
+}
+
+/* Main rotated screen */
+.main{
+display:none;
+width:100vw;
+height:100vh;
+transform:rotate(-90deg);
+transform-origin:center center;
+position:absolute;
+top:0;left:0;
+}
+
+/* Envelope */
+.envelope{
+position:absolute;
+top:50%;left:50%;
+transform:translate(-50%,-50%);
+width:260px;height:180px;
+background:white;
+border:3px solid #ff9acb;
+border-radius:15px;
+cursor:pointer;
+box-shadow:0 0 20px rgba(0,0,0,0.2);
+}
+.envelope:before{
+content:"💗";
+position:absolute;
+top:65px;left:115px;
+font-size:35px;
+}
+
+/* Letter */
+.letter{
+display:none;
+position:absolute;
+top:50%;left:50%;
+transform:translate(-50%,-50%);
+width:85%;height:75%;
+background:#fffdf8;
+border-radius:20px;
+padding:20px;
+overflow:auto;
+box-shadow:0 0 25px rgba(0,0,0,0.3);
+font-family:"Georgia";
+color:#111;
+}
+
+/* Collage */
+.collage{
+display:grid;
+grid-template-columns:repeat(3,1fr);
+gap:6px;
+margin-top:15px;
+}
+.collage img{
+width:100%;
+border-radius:10px;
+filter:grayscale(100%);
+}
+
+/* Stickman close button */
+.closeBtn{
+position:absolute;
+bottom:10px;
+right:20px;
+font-size:40px;
+cursor:pointer;
+display:none;
+}
+
+/* Slideshow */
+.slideshow{
+display:none;
+position:absolute;
+top:0;left:0;
+width:100%;height:100%;
+overflow:hidden;
+}
+
+.slideTrack{
+display:flex;
+width:500%;
+animation:slide 20s linear infinite;
+}
+.slideTrack img{
+width:100vw;height:100vh;
+object-fit:cover;
+}
+@keyframes slide{
+0%{transform:translateX(0);}
+100%{transform:translateX(-400vw);}
+}
+
+/* Overlay text */
+.overlay{
+position:absolute;
+top:20px;
+width:100%;
+text-align:center;
+font-size:40px;
+color:white;
+font-weight:bold;
+text-shadow:0 0 15px pink;
+z-index:5;
+}
+
+/* Countdown */
+.counter{
+position:absolute;
+bottom:10px;
+right:10px;
+background:white;
+padding:10px;
+border-radius:20px;
+font-size:16px;
+}
+
+/* Hug Scene */
+.hugScene{
+position:absolute;
+top:0;left:0;
+width:100%;height:100%;
+background:rgba(0,0,0,0.95);
+display:flex;
+flex-direction:column;
+align-items:center;
+justify-content:center;
+opacity:0;
+transition:opacity 3s ease;
+z-index:20;
+}
+
+/* Twinkling stars */
+.hugScene::before{
+content:"";
+position:absolute;
+top:0;left:0;
+width:100%;height:100%;
+background:
+radial-gradient(white 2px, transparent 2px),
+radial-gradient(pink 2px, transparent 2px);
+background-size:50px 50px;
+background-position:0 0, 25px 25px;
+animation:twinkle 4s linear infinite;
+opacity:0.4;
+}
+@keyframes twinkle{
+0%{background-position:0 0, 25px 25px;}
+100%{background-position:50px 50px, 75px 75px;}
+}
+
+/* Stick figures */
+.stickWrap{
+position:relative;
+width:300px;height:200px;
+}
+
+.stick{
+position:absolute;
+bottom:0;
+width:60px;height:120px;
+}
+.stick:before{
+content:"";
+position:absolute;
+top:0;left:15px;
+width:30px;height:30px;
+border:3px solid white;
+border-radius:50%;
+}
+.stick:after{
+content:"";
+position:absolute;
+top:30px;left:30px;
+width:3px;height:60px;
+background:white;
+}
+
+.boy{left:-80px;animation:walkBoy 4s forwards;}
+.girl{right:-80px;animation:walkGirl 4s forwards;}
+
+@keyframes walkBoy{to{left:90px;}}
+@keyframes walkGirl{to{right:90px;}}
+
+/* Final text */
+.finalText{
+color:white;
+font-size:28px;
+text-align:center;
+margin-top:30px;
+text-shadow:0 0 15px pink;
+opacity:0;
+animation:showText 3s 4s forwards;
+}
+@keyframes showText{to{opacity:1;}}
+
+/* Replay heart */
+.replayBtn{
+margin-top:25px;
+font-size:60px;
+cursor:pointer;
+animation:pulse 1.5s infinite;
+}
+@keyframes pulse{
+0%{transform:scale(1);}
+50%{transform:scale(1.2);}
+100%{transform:scale(1);}
+}
+</style>
+</head>
+
+<body>
+
+<div class="rotateMsg" id="rotateMsg">
+📱 Rotate your phone to the side 💕
+</div>
+
+<div class="main" id="main">
+
+<div class="envelope" onclick="openLetter()"></div>
+
+<div class="letter" id="letter">
+<h2 style="text-align:center;">My Love 💌</h2>
+
+<p style="line-height:1.8;">
+Mere liye toh har din special hai kyunki tu meri life mein hai...
+(Your full letter text stays here exactly as you wrote 💗)
+Love you soooo muchhh meraa baby 💕
+</p>
+
+<h3 style="text-align:center;">Our Beautiful Memories 🖤</h3>
+
+<div class="collage">
+<img src="https://i.ibb.co/HpC09BRR/IMG-20260305-050228.jpg">
+<img src="https://i.ibb.co/whzZDTf6/IMG-20260305-050525.jpg">
+<img src="https://i.ibb.co/F4FwKRTT/IMG-20260305-050450.png">
+<img src="https://i.ibb.co/xpWNNdy/IMG-20260305-050145.jpg">
+<img src="https://i.ibb.co/7JLJZZPZ/IMG-20260305-050206.jpg">
+</div>
+</div>
+
+<div class="closeBtn" id="closeBtn" onclick="closeLetter()">🧍</div>
+
+<div class="slideshow" id="slideshow">
+<div class="overlay">I love you zaki 💗</div>
+
+<div class="slideTrack">
+<img src="https://i.ibb.co/LXKr83XV/IMG-20260305-053039-979.jpg">
+<img src="https://i.ibb.co/Y4V5vwbD/IMG-20260305-053054-448.jpg">
+<img src="https://i.ibb.co/SX0HZKK0/IMG-20260305-053051-736.jpg">
+<img src="https://i.ibb.co/Q74Q44yq/Screenshot-20260123-184542.png">
+<img src="https://i.ibb.co/dsJkFc34/1768413296832.png">
+</div>
+
+<div class="counter" id="counter"></div>
+
+<div class="hugScene" id="hugScene">
+<div class="stickWrap">
+<div class="stick boy"></div>
+<div class="stick girl"></div>
+</div>
+<div class="finalText">
+Together since May 16, 2025 💗<br>
+And still choosing you… always.
+</div>
+<div class="replayBtn" onclick="location.reload()">💗</div>
+</div>
+
+</div>
+</div>
+
+<script>
+
+/* Rotate detection */
+function checkOrientation(){
+if(window.innerWidth > window.innerHeight){
+document.getElementById("rotateMsg").style.display="none";
+document.getElementById("main").style.display="block";
+}else{
+document.getElementById("rotateMsg").style.display="flex";
+document.getElementById("main").style.display="none";
+}
+}
+window.addEventListener("resize",checkOrientation);
+checkOrientation();
+
+/* Open letter */
+function openLetter(){
+document.querySelector(".envelope").style.display="none";
+document.getElementById("letter").style.display="block";
+document.getElementById("closeBtn").style.display="block";
+}
+
+/* Close letter */
+function closeLetter(){
+document.getElementById("letter").style.display="none";
+document.getElementById("closeBtn").style.display="none";
+document.getElementById("slideshow").style.display="block";
+}
+
+/* Countdown */
+function updateCounter(){
+let start=new Date("May 16, 2025");
+let now=new Date();
+let diff=Math.floor((now-start)/(1000*60*60*24));
+document.getElementById("counter").innerHTML=
+"Together for 💕 "+diff+" days";
+}
+updateCounter();
+
+/* Show hug after slideshow */
+setTimeout(function(){
+document.getElementById("hugScene").style.opacity="1";
+},20000);
+
+</script>
+
+</body>
+  </html>
